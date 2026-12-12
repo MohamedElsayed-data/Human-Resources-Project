@@ -10,20 +10,20 @@ I take one HR workbook, clean it, and answer the questions it asks about headcou
 - `DimDepartment`, `DimJobTitle`, `DimCity`: small lookup tables.
 - `FactEmployeePerformance`: 7,200 rows, one per employee per month, for the 12 months of 2024.
 
-**The data is generated practice data.** It was built to look like an HR system, not collected from a real company. The columns were drawn independently of each other, so relationships between them come out at zero. I say so in the notebook wherever it changes the answer, and most of the interesting questions here end in "no difference".
+**The data is generated practice data.** It was built to look like an HR system, not collected from a real company. The columns were drawn independently of each other, so relationships between them come out at zero. I show that with the correlations and with how close the group averages sit to each other, and I say so in the notebook wherever it changes the answer.
 
 The grain is the thing to know. The fact table is monthly, so counting its rows counts employee-months, not people. 7,200 rows is 600 employees, not 7,200 employees. Every count of people in this project comes from the employee table, and every monthly measure comes from the fact table.
 
 ## Tools
 
-Python with pandas and numpy for the data work, matplotlib and seaborn for the charts, scipy for the statistical tests, openpyxl to read the workbook, Jupyter to run the notebook.
+Python with pandas and numpy for the data work, matplotlib and seaborn for the charts, openpyxl to read the workbook, Jupyter to run the notebook.
 
 ## What I found
 
-1. **The gender split is even.** 304 men and 296 women, or 50.7 to 49.3 percent. Each department is close to even too, and a chi-square test finds no link between department and gender (p = 0.57).
-2. **Departments and cities perform the same.** Average performance is 3.02 out of 5. IT leads at 3.09 and Operations trails at 2.95. That 0.14 gap sits against a standard deviation of about 1.4, and an ANOVA gives p = 0.38, so the departments are indistinguishable. By city the range is 3.08 in Zagazig down to 2.95 in Alexandria, with p = 0.77.
+1. **The gender split is even.** 304 men and 296 women, or 50.7 to 49.3 percent. Every department has both, and women are 45 to 60 percent of each one.
+2. **Departments and cities are close together on performance.** Average performance is 3.02 out of 5. IT leads at 3.09 and Operations trails at 2.95, a 0.14 gap. That gap is small next to the variation between employees: monthly scores have a standard deviation of about 1.4 inside every department, and the 600 employees' own averages run from 1.83 to 4.08. By city the range is narrower still, 3.08 in Zagazig down to 2.95 in Alexandria.
 3. **Pay is flat and does not follow the job titles.** Average monthly salary is 9,514. Every department falls between 9,409 and 9,607, a 2 percent spread, while the spread inside a single department is about 3,200. `DimJobTitle` lists salary bands such as HR Specialist at 5,000 to 7,000, but every title actually averages between 9,400 and 9,600. Salary was generated independently of everything else in the file.
-4. **Performance is not related to bonus, attendance or overtime.** Performance against bonus is r = 0.0004, against attendance r = 0.013, against overtime r = 0.025. Overtime is the only one with a small p value, and r = 0.025 means overtime explains about 0.06 percent of the variation in performance. There is no signal to report.
+4. **Performance is not related to bonus, attendance or overtime.** Performance against bonus is r = 0.0004, against attendance r = 0.013, against overtime r = 0.025. Squaring those, none of the three accounts for even 0.1 percent of the variation in performance. There is no signal to report.
 5. **Average tenure is 4.73 years.** Measured from 2024-12-31, the end of the data, so the number is the same on every run. HR is highest at 5.05 years and Sales lowest at 4.48, so departments are within about half a year of each other.
 
 ## Data problems I fixed
