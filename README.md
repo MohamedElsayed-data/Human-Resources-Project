@@ -12,6 +12,8 @@ I take one HR workbook, clean it, and answer the questions it asks about headcou
 
 **The data is generated practice data.** It was built to look like an HR system, not collected from a real company. The columns were drawn independently of each other, so relationships between them come out at zero. I show that with the correlations and with how close the group averages sit to each other, and I say so in the notebook wherever it changes the answer.
 
+![Correlations between the monthly measures, all close to zero](images/correlations.jpeg)
+
 The grain is the thing to know. The fact table is monthly, so counting its rows counts employee-months, not people. 7,200 rows is 600 employees, not 7,200 employees. Every count of people in this project comes from the employee table, and every monthly measure comes from the fact table.
 
 ## Tools
@@ -25,6 +27,12 @@ Python with pandas and numpy for the data work, matplotlib and seaborn for the c
 3. **Pay is flat and does not follow the job titles.** Average monthly salary is 9,514. Every department falls between 9,409 and 9,607, a 2 percent spread, while the spread inside a single department is about 3,200. `DimJobTitle` lists salary bands such as HR Specialist at 5,000 to 7,000, but every title actually averages between 9,400 and 9,600. Salary was generated independently of everything else in the file.
 4. **Performance is not related to bonus, attendance or overtime.** Performance against bonus is r = 0.0004, against attendance r = 0.013, against overtime r = 0.025. Squaring those, none of the three accounts for even 0.1 percent of the variation in performance. There is no signal to report.
 5. **Average tenure is 4.73 years.** Measured from 2024-12-31, the end of the data, so the number is the same on every run. HR is highest at 5.05 years and Sales lowest at 4.48, so departments are within about half a year of each other.
+
+## Charts
+
+![Employees by gender](images/employees-by-gender.jpeg)
+
+![Average monthly salary by department](images/average-salary-by-department.jpeg)
 
 ## Data problems I fixed
 
